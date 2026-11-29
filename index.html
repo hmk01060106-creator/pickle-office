@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>뭉구스 비서실</title>
+  <meta name="description" content="뭉구스 비서실 — 오늘의 채널별 발행 현황과 대기 중인 일감을 한눈에 보는 대시보드." />
+  <meta name="theme-color" content="#FDF6EE" />
+  <meta name="robots" content="noindex,nofollow,noarchive" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%20width%3D%2264%22%20height%3D%2264%22%3E%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%23FFF1F6%22/%3E%20%3Cg%20fill%3D%22%23FF7FA8%22%3E%20%3Crect%20x%3D%2212%22%20y%3D%2213%22%20width%3D%2211%22%20height%3D%2241%22%20rx%3D%225.5%22/%3E%20%3Crect%20x%3D%2241%22%20y%3D%2213%22%20width%3D%2211%22%20height%3D%2241%22%20rx%3D%225.5%22/%3E%20%3Crect%20x%3D%2217%22%20y%3D%2230%22%20width%3D%2230%22%20height%3D%229%22%20rx%3D%224.5%22/%3E%20%3Crect%20x%3D%2215%22%20y%3D%2243%22%20width%3D%2234%22%20height%3D%229%22%20rx%3D%224.5%22/%3E%20%3C/g%3E%20%3Ccircle%20cx%3D%2227%22%20cy%3D%2223%22%20r%3D%222.7%22%20fill%3D%22%233B2F3B%22/%3E%20%3Ccircle%20cx%3D%2237%22%20cy%3D%2223%22%20r%3D%222.7%22%20fill%3D%22%233B2F3B%22/%3E%20%3Cpath%20d%3D%22M29%2026.6%20q3%202.6%206%200%22%20fill%3D%22none%22%20stroke%3D%22%233B2F3B%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22/%3E%20%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet" />
+  <style>
+/* ─────────────────────────────────────────────
+   뭉구스 비서실 · style.css
+   귀여운 2D 오피스 테마 · 모바일/PC 반응형
+   ───────────────────────────────────────────── */
+
+:root {
+  --bg: #fdf6ee;
+  --paper: #fffdfa;
+  --ink: #3a3040;
+  --ink-mid: #6b5f73;
+  --ink-soft: #9d92a3;
+  --line: #f1e3d6;
+  --line-2: #f7ece1;
+
+  --pink: #ff7fa8;
+  --pink-deep: #ef5a8c;
+  --pink-soft: #ffe3ec;
+  --mint: #3fcba6;
+  --mint-soft: #ddf7ee;
+  --butter: #f0b840;
+  --butter-soft: #fff2d2;
+  --sky: #62bde8;
+  --sky-soft: #e2f4fd;
+  --lilac: #a98bef;
+  --lilac-soft: #eee6ff;
+
+  --shadow-sm: 0 4px 12px rgba(176, 132, 100, .08);
+  --shadow: 0 12px 30px rgba(176, 132, 100, .13);
+  --radius: 22px;
+
+  --display: "Jua", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --body: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+    "Malgun Gothic", "Segoe UI", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.6;
+  letter-spacing: -.01em;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* 배경 장식 */
+.bg-deco {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 12% 4%, #ffeef5 0%, transparent 42%),
+    radial-gradient(circle at 88% 8%, #e8fbf4 0%, transparent 38%),
+    radial-gradient(circle at 50% 100%, #fff6e9 0%, transparent 55%),
+    var(--bg);
+}
+.bg-deco::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(#f0dfd0 1px, transparent 1px);
+  background-size: 22px 22px;
+  opacity: .5;
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 62%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 62%);
+}
+
+/* ── 상단바 ───────────────────────────────── */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 14px clamp(14px, 4vw, 28px);
+  background: rgba(253, 246, 238, .82);
+  backdrop-filter: saturate(1.4) blur(14px);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  border-bottom: 1px solid rgba(241, 227, 214, .9);
+}
+
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand-logo {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  font-size: 19px;
+  border-radius: 13px;
+  background: #fff;
+  border: 1.5px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  flex: 0 0 auto;
+}
+.brand-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.brand-title {
+  font-family: var(--display);
+  font-size: 19px;
+  letter-spacing: .01em;
+  color: var(--ink);
+}
+.brand-sub {
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ink-mid);
+  font-variant-numeric: tabular-nums;
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  padding: 5px 12px 5px 10px;
+  box-shadow: var(--shadow-sm);
+  flex: 0 0 auto;
+}
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ed3a4;
+  box-shadow: 0 0 0 0 rgba(78, 211, 164, .6);
+  animation: pulse 2.4s ease-out infinite;
+}
+.live-time { font-weight: 700; color: var(--ink); }
+.live-tz { font-size: 10px; color: var(--ink-soft); letter-spacing: .04em; }
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(78, 211, 164, .55); }
+  70% { box-shadow: 0 0 0 8px rgba(78, 211, 164, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(78, 211, 164, 0); }
+}
+
+/* ── 레이아웃 ─────────────────────────────── */
+main {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 18px clamp(12px, 4vw, 28px) 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.section-title {
+  font-family: var(--display);
+  font-size: clamp(16px, 2.6vw, 20px);
+  margin: 0;
+  letter-spacing: .01em;
+  color: var(--ink);
+}
+
+.panel {
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px clamp(14px, 3vw, 22px) 20px;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+/* ── 오피스 카드 ──────────────────────────── */
+.office-card {
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px clamp(12px, 3vw, 20px) 14px;
+}
+
+.office-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.section-sub {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.office {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fff8ef;
+  border: 1.5px solid var(--line-2);
+  touch-action: manipulation;
+  container-type: inline-size;
+}
+
+.office-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 17px;
+}
+
+/* 말풍선이 열리면 지도 밖으로도 보이게 */
+.office.has-bubble { overflow: visible; }
+
+/* 구역 라벨 */
+.zone-labels { position: absolute; inset: 0; pointer-events: none; }
+.zone-label {
+  position: absolute;
+  transform: translateX(-50%);
+  font-size: clamp(10px, 1.55cqi, 12.5px);
+  font-weight: 700;
+  color: #7a5f4b;
+  background: rgba(255, 253, 248, .9);
+  border: 1.5px solid #edd8c2;
+  border-radius: 999px;
+  padding: 3px 10px;
+  white-space: nowrap;
+  box-shadow: 0 3px 8px rgba(176, 132, 100, .12);
+}
+.z-work  { left: 11%; top: 4%; }
+.z-board { left: 62%; top: 4%; color: #8a6a4f; }
+.z-rest  { left: 86%; top: 4%; }
+
+/* 캐릭터 */
+.char { cursor: pointer; outline: none; }
+.char .char-body { transform-box: fill-box; transform-origin: 50% 96%; }
+.moongus .char-body { animation: bob 3.6s ease-in-out infinite; }
+.pickle2 .char-body { animation: sway 4.4s ease-in-out infinite; }
+.char:hover .char-body,
+.char:focus-visible .char-body { filter: drop-shadow(0 0 10px rgba(255, 143, 180, .5)); }
+.char:focus-visible .hit { stroke: #ff7fa8; stroke-width: 3; stroke-dasharray: 7 6; }
+
+.moongus .crossbar {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: type 0.42s ease-in-out infinite alternate;
+}
+@keyframes type {
+  from { transform: translateY(0) scaleY(1); }
+  to { transform: translateY(1.5px) scaleY(.9); }
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+@keyframes sway {
+  0%, 100% { transform: translateY(0) rotate(-1.2deg); }
+  50% { transform: translateY(-2.5px) rotate(1.2deg); }
+}
+
+.eye { transform-box: fill-box; transform-origin: center; animation: blink 6s infinite; }
+.eye.d2 { animation-delay: .04s; }
+.pickle2 .eye { animation-delay: 2.3s; }
+@keyframes blink {
+  0%, 90%, 100% { transform: scaleY(1); }
+  93%, 96% { transform: scaleY(.1); }
+}
+
+.paw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tap .38s ease-in-out infinite alternate;
+}
+.paw.p2 { animation-delay: .19s; }
+@keyframes tap {
+  from { transform: translateY(0); }
+  to { transform: translateY(-2.6px); }
+}
+
+.steam { animation: steamUp 3.4s ease-in-out infinite; opacity: 0; }
+.steam.s2 { animation-delay: 1.1s; }
+@keyframes steamUp {
+  0% { opacity: 0; transform: translateY(3px); }
+  35% { opacity: .85; }
+  100% { opacity: 0; transform: translateY(-8px); }
+}
+
+.vacuum { animation: patrol 22s ease-in-out infinite alternate; }
+@keyframes patrol {
+  from { translate: -110px 0; }
+  to { translate: 110px 0; }
+}
+
+.map-hint {
+  margin: 10px 0 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+/* ── 말풍선 ───────────────────────────────── */
+.bubble-layer { position: absolute; inset: 0; pointer-events: none; }
+
+.bubble {
+  position: absolute;
+  width: max-content;
+  max-width: min(268px, 74%);
+  background: #fff;
+  border: 1.5px solid #ffd3e1;
+  border-radius: 16px;
+  padding: 12px 14px 13px;
+  box-shadow: 0 14px 30px rgba(170, 110, 132, .22);
+  pointer-events: auto;
+  transform: translate(-50%, -100%);
+  animation: bubbleIn .22s cubic-bezier(.2, 1.3, .5, 1) both;
+  z-index: 5;
+}
+.bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  background: #fff;
+  border-right: 1.5px solid #ffd3e1;
+  border-bottom: 1.5px solid #ffd3e1;
+  transform: rotate(45deg);
+  border-radius: 0 0 3px 0;
+}
+.bubble.is-mint { border-color: #b9efdd; }
+.bubble.is-mint::after { border-color: #b9efdd; }
+
+/* 캐릭터 아래쪽에 붙는 경우 */
+.bubble.below {
+  transform: translate(-50%, 0);
+  animation-name: bubbleInBelow;
+}
+.bubble.below::after {
+  bottom: auto;
+  top: -7px;
+  border-right: 0;
+  border-bottom: 0;
+  border-left: 1.5px solid #ffd3e1;
+  border-top: 1.5px solid #ffd3e1;
+  border-radius: 3px 0 0 0;
+}
+.bubble.is-mint.below::after { border-color: #b9efdd; }
+
+@keyframes bubbleInBelow {
+  from { opacity: 0; transform: translate(-50%, -8px) scale(.94); }
+  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+@keyframes bubbleIn {
+  from { opacity: 0; transform: translate(-50%, calc(-100% + 8px)) scale(.94); }
+  to { opacity: 1; transform: translate(-50%, -100%) scale(1); }
+}
+
+.bub-head { display: flex; align-items: center; gap: 7px; margin-bottom: 6px; }
+.bub-name {
+  font-family: var(--display);
+  font-size: 15px;
+  color: var(--pink-deep);
+}
+.bubble.is-mint .bub-name { color: #1fa987; }
+.bub-role {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  background: #f8f1ea;
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+.bub-say {
+  margin: 0 0 9px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-mid);
+}
+.bub-tasks { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.bub-tasks li {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #8a6c7b;
+  background: #fff6f8;
+  border: 1px solid #ffe2ea;
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+.bubble.is-mint .bub-tasks li { color: #287e6a; background: #f1fdf8; border-color: #ccf1e5; }
+
+/* ── 채널 그리드 ─────────────────────────── */
+.ch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.loading, .load-error {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 22px;
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+.load-error { color: #d9536f; }
+
+.ch-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  background: #fff;
+  border: 1.5px solid var(--line-2);
+  border-radius: 18px;
+  padding: 15px 15px 13px 18px;
+  overflow: hidden;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.ch-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.ch-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background: var(--tone);
+}
+
+.ch-head { display: flex; align-items: center; gap: 9px; }
+.ch-emoji {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--tone-soft);
+  font-size: 17px;
+  flex: 0 0 auto;
+}
+.ch-name-wrap { display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto; }
+.ch-name { margin: 0; font-size: 14px; font-weight: 800; letter-spacing: -.02em; }
+.ch-state { font-size: 11px; color: var(--tone); font-weight: 700; }
+
+.ch-count {
+  font-family: var(--display);
+  font-variant-numeric: tabular-nums;
+  color: var(--tone);
+  font-size: 14px;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+.ch-count b { font-size: 21px; font-weight: 400; }
+.ch-count span { color: var(--ink-soft); }
+
+.ch-bar { height: 8px; border-radius: 999px; background: #f4ece4; overflow: hidden; }
+.ch-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--tone);
+  width: 0;
+  transition: width .8s cubic-bezier(.2, .8, .3, 1);
+}
+
+.ch-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.ch-list li {
+  position: relative;
+  padding-left: 17px;
+  font-size: 12px;
+  color: var(--ink-mid);
+  line-height: 1.5;
+}
+.ch-list li::before {
+  content: "○";
+  position: absolute;
+  left: 0;
+  top: -1px;
+  font-size: 10px;
+  color: #d9c9bb;
+}
+.ch-list li.ok { color: var(--ink); }
+.ch-list li.ok::before { content: "✓"; color: var(--tone); font-weight: 800; font-size: 11px; }
+.ch-list li.now { color: var(--ink); font-weight: 600; }
+.ch-list li.now::before { content: "◐"; color: var(--tone); font-size: 11px; }
+
+.ch-foot { margin-top: auto; padding-top: 2px; }
+.next-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--tone);
+  background: var(--tone-soft);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 톤 ───────────────────────────────────── */
+.tone-pink   { --tone: #ef5a8c; --tone-soft: #ffe3ec; }
+.tone-butter { --tone: #e2a218; --tone-soft: #fff2d2; }
+.tone-sky    { --tone: #3d9fd1; --tone-soft: #e2f4fd; }
+.tone-mint   { --tone: #1fa987; --tone-soft: #ddf7ee; }
+.tone-lilac  { --tone: #8f6ee0; --tone-soft: #eee6ff; }
+
+/* ── 두 칸 ────────────────────────────────── */
+.two-col { display: grid; grid-template-columns: 1fr; gap: 18px; }
+@media (min-width: 880px) {
+  .two-col { grid-template-columns: 1.05fr .95fr; }
+}
+
+/* 스티커 메모 */
+.notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.note {
+  position: relative;
+  background: #fffbea;
+  border-radius: 4px 4px 14px 4px;
+  padding: 13px 14px 12px;
+  box-shadow: 0 5px 14px rgba(176, 132, 100, .14);
+  transform: rotate(-.7deg);
+}
+.note:nth-child(2n) { background: #fff3f7; transform: rotate(.8deg); }
+.note:nth-child(3n) { background: #f2fbf7; transform: rotate(-.3deg); }
+.note::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 44px;
+  height: 14px;
+  margin-left: -22px;
+  background: rgba(255, 255, 255, .68);
+  border: 1px solid rgba(232, 214, 197, .7);
+  border-radius: 3px;
+  transform: rotate(-2deg);
+}
+.note-icon { font-size: 16px; line-height: 1; }
+.note-title {
+  margin: 6px 0 2px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+}
+.note-text { margin: 0; font-size: 11.5px; line-height: 1.5; color: #7a6a63; }
+
+/* 대기열 */
+.queue { list-style: none; margin: 0; padding: 0; }
+.queue li {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--line);
+}
+.queue li:last-child { border-bottom: 0; padding-bottom: 2px; }
+.q-time {
+  flex: 0 0 auto;
+  min-width: 44px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--ink);
+  background: #f8f1ea;
+  border-radius: 8px;
+  padding: 2px 6px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.queue li.is-next .q-time { background: var(--pink-soft); color: var(--pink-deep); }
+.q-body { min-width: 0; }
+.q-label { font-size: 12.5px; font-weight: 700; color: var(--ink); line-height: 1.4; }
+.q-meta { font-size: 11px; color: var(--ink-soft); }
+
+/* ── 푸터 ─────────────────────────────────── */
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+  padding: 4px 0 0;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+.foot-updated { display: inline-flex; align-items: center; gap: 7px; }
+.foot-updated b { color: var(--ink-mid); font-weight: 700; font-variant-numeric: tabular-nums; }
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ed3a4;
+}
+.refresh {
+  font-family: var(--body);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-mid);
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 12px;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+.refresh:hover { background: var(--pink-soft); color: var(--pink-deep); border-color: #ffd3e1; }
+.refresh:active { transform: translateY(1px); }
+.foot-note {
+  flex-basis: 100%;
+  text-align: center;
+  margin: 4px 0 0;
+  font-size: 10.5px;
+  color: #b8adb4;
+}
+
+/* ── 반응형 ───────────────────────────────── */
+@media (max-width: 720px) {
+  body { font-size: 14.5px; }
+  main { padding-top: 12px; gap: 14px; }
+  .panel, .office-card { padding: 14px 12px 16px; }
+  .ch-grid { grid-template-columns: 1fr; }
+  .zone-label { padding: 2px 8px; }
+  .z-work { left: 13%; }
+  .z-rest { left: 84%; }
+  .map-hint { font-size: 11px; }
+}
+
+@media (max-width: 400px) {
+  .brand-title { font-size: 17px; }
+  .brand-sub { font-size: 10.5px; }
+  .topbar-right { padding: 4px 9px 4px 8px; font-size: 12px; }
+  .ch-count b { font-size: 19px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+}
+
+</style>
+</head>
+<body>
+  <div class="bg-deco" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-logo" aria-hidden="true">🏢</span>
+      <span class="brand-text">
+        <span class="brand-title">뭉구스 비서실</span>
+        <span class="brand-sub" id="officeMood">오늘도 조용히 일하는 중</span>
+      </span>
+    </div>
+    <div class="topbar-right">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span class="live-time" id="liveTime">--:--</span>
+      <span class="live-tz">KST</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- ── 오피스 맵 ───────────────────────────────────────── -->
+    <section class="office-card" aria-labelledby="officeTitle">
+      <div class="office-card-head">
+        <h2 class="section-title" id="officeTitle">오늘의 비서실</h2>
+        <p class="section-sub" id="officeDate">불러오는 중…</p>
+      </div>
+
+      <div class="office" id="office">
+        <svg class="office-map" id="officeMap" viewBox="0 0 900 470" role="img"
+             aria-label="뭉구스와 2호점 피클이 함께 일하는 비서실 지도">
+          <defs>
+            <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#FFF7EE" />
+              <stop offset="1" stop-color="#FFE9D7" />
+            </linearGradient>
+            <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#F9E6D1" />
+              <stop offset="1" stop-color="#EED0B2" />
+            </linearGradient>
+            <linearGradient id="pinkGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#FFB0CA" />
+              <stop offset="1" stop-color="#FF7DA8" />
+            </linearGradient>
+            <linearGradient id="mintGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#A6F2D8" />
+              <stop offset="1" stop-color="#5FDCB8" />
+            </linearGradient>
+            <linearGradient id="screenGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#EAFBFF" />
+              <stop offset="1" stop-color="#CDEFFA" />
+            </linearGradient>
+          </defs>
+
+          <!-- 벽 / 바닥 -->
+          <rect x="0" y="0" width="900" height="192" fill="url(#wallGrad)" />
+          <rect x="0" y="0" width="900" height="7" fill="#F4D8BC" />
+          <rect x="0" y="183" width="900" height="10" fill="#F0D2B2" />
+          <rect x="0" y="192" width="900" height="278" fill="url(#floorGrad)" />
+          <g stroke="#E4C2A2" stroke-width="1.4" opacity=".55">
+            <line x1="0" y1="238" x2="900" y2="238" />
+            <line x1="0" y1="292" x2="900" y2="292" />
+            <line x1="0" y1="350" x2="900" y2="350" />
+            <line x1="0" y1="412" x2="900" y2="412" />
+          </g>
+          <g stroke="#E9C9AB" stroke-width="1.2" opacity=".45">
+            <line x1="160" y1="192" x2="160" y2="238" />
+            <line x1="470" y1="192" x2="470" y2="238" />
+            <line x1="760" y1="192" x2="760" y2="238" />
+            <line x1="90" y1="238" x2="90" y2="292" />
+            <line x1="620" y1="238" x2="620" y2="292" />
+            <line x1="330" y1="292" x2="330" y2="350" />
+            <line x1="700" y1="292" x2="700" y2="350" />
+            <line x1="200" y1="350" x2="200" y2="412" />
+            <line x1="540" y1="350" x2="540" y2="412" />
+          </g>
+
+          <!-- 벽시계 -->
+          <g transform="translate(84,80)">
+            <circle r="28" fill="#FFFDF8" stroke="#EAC9A7" stroke-width="6" />
+            <line x1="0" y1="0" x2="0" y2="-16" stroke="#8C6A52" stroke-width="4"
+                  stroke-linecap="round" transform="rotate(36)" />
+            <line x1="0" y1="0" x2="0" y2="-11" stroke="#B98A63" stroke-width="5"
+                  stroke-linecap="round" transform="rotate(123)" />
+            <circle r="3.4" fill="#C58F63" />
+          </g>
+
+          <!-- 액자 -->
+          <g transform="translate(212,82)">
+            <rect x="-58" y="-42" width="116" height="84" rx="9" fill="#FFFDF8"
+                  stroke="#E8C9A9" stroke-width="5" />
+            <rect x="-46" y="-30" width="92" height="60" rx="5" fill="#FFF4E6" />
+            <path d="M-6 14 C-30 -6 -26 -24 -12 -24 C-6 -24 -2 -19 0 -15
+                     C2 -19 6 -24 12 -24 C26 -24 30 -6 6 14 Z"
+                  fill="#FFB0CA" transform="translate(0,-2) scale(.85)" />
+            <circle cx="-30" cy="6" r="4" fill="#FFD979" />
+            <circle cx="30" cy="12" r="3" fill="#A6F2D8" />
+          </g>
+
+          <!-- 벽 선반 -->
+          <g transform="translate(336,142)">
+            <rect x="-62" y="0" width="124" height="9" rx="4" fill="#E7B98C" />
+            <rect x="-52" y="-30" width="15" height="30" rx="3" fill="#FF9EC0" />
+            <rect x="-33" y="-25" width="13" height="25" rx="3" fill="#9FD8F5" />
+            <rect x="-16" y="-34" width="14" height="34" rx="3" fill="#FFD98A" />
+            <g transform="translate(34,-16)">
+              <path d="M-10 16 L10 16 L7 -4 L-7 -4 Z" fill="#E58B6A" />
+              <ellipse cx="-7" cy="-9" rx="9" ry="6" fill="#7FD9B0" transform="rotate(-28 -7 -9)" />
+              <ellipse cx="7" cy="-9" rx="9" ry="6" fill="#6FCF97" transform="rotate(28 7 -9)" />
+              <ellipse cx="0" cy="-15" rx="6" ry="8" fill="#8FE8C9" />
+            </g>
+          </g>
+
+          <!-- 브리핑 보드 -->
+          <g transform="translate(560,108)">
+            <rect x="-127" y="-76" width="254" height="152" rx="13" fill="#FFF8EA"
+                  stroke="#E2BC8C" stroke-width="7" />
+            <g transform="rotate(-4 -80 -28)">
+              <rect x="-112" y="-58" width="64" height="62" rx="4" fill="#FFEDA8" />
+              <g stroke="#D9BC72" stroke-width="2" stroke-linecap="round">
+                <line x1="-102" y1="-42" x2="-60" y2="-42" />
+                <line x1="-102" y1="-32" x2="-70" y2="-32" />
+                <line x1="-102" y1="-22" x2="-64" y2="-22" />
+              </g>
+            </g>
+            <g transform="rotate(3 0 -30)">
+              <rect x="-32" y="-60" width="64" height="60" rx="4" fill="#FFC7D9" />
+              <g stroke="#EE9DB8" stroke-width="2" stroke-linecap="round">
+                <line x1="-22" y1="-44" x2="20" y2="-44" />
+                <line x1="-22" y1="-34" x2="10" y2="-34" />
+                <line x1="-22" y1="-24" x2="16" y2="-24" />
+              </g>
+            </g>
+            <g transform="rotate(-2 76 -26)">
+              <rect x="44" y="-56" width="64" height="62" rx="4" fill="#BFE3FF" />
+              <g stroke="#8CC7EE" stroke-width="2" stroke-linecap="round">
+                <line x1="54" y1="-40" x2="96" y2="-40" />
+                <line x1="54" y1="-30" x2="86" y2="-30" />
+                <line x1="54" y1="-20" x2="92" y2="-20" />
+              </g>
+            </g>
+            <!-- 하단 진행 바 -->
+            <g transform="translate(0,34)">
+              <rect x="-108" y="0" width="216" height="11" rx="5.5" fill="#F2E3CF" />
+              <rect x="-108" y="0" width="98" height="11" rx="5.5" fill="#FF9EC0" />
+              <rect x="-108" y="22" width="216" height="11" rx="5.5" fill="#F2E3CF" />
+              <rect x="-108" y="22" width="150" height="11" rx="5.5" fill="#8FE0C7" />
+            </g>
+            <circle cx="-98" cy="-56" r="4" fill="#FF7FA8" />
+            <circle cx="0" cy="-60" r="4" fill="#FFD979" />
+            <circle cx="96" cy="-54" r="4" fill="#8FD3F4" />
+          </g>
+
+          <!-- 휴게실 조명 -->
+          <g transform="translate(772,0)">
+            <line x1="0" y1="0" x2="0" y2="28" stroke="#D9B896" stroke-width="3" />
+            <path d="M-30 28 L30 28 L22 54 L-22 54 Z" fill="#FFD79A" />
+            <circle cx="0" cy="58" r="6" fill="#FFF0C2" />
+          </g>
+
+          <!-- 휴게실 러그 -->
+          <ellipse cx="772" cy="408" rx="100" ry="42" fill="#DFF7EE" opacity=".9" />
+
+          <!-- 소파 -->
+          <g transform="translate(772,332)">
+            <rect x="-78" y="-42" width="156" height="54" rx="18" fill="#84D8BE" />
+            <rect x="-86" y="-12" width="172" height="44" rx="16" fill="#A2E6D1" />
+            <rect x="-66" y="-32" width="56" height="30" rx="12" fill="#BBEFE0" />
+            <rect x="10" y="-32" width="56" height="30" rx="12" fill="#BBEFE0" />
+            <rect x="-94" y="-16" width="16" height="48" rx="8" fill="#78CDB2" />
+            <rect x="78" y="-16" width="16" height="48" rx="8" fill="#78CDB2" />
+            <rect x="-70" y="30" width="12" height="14" rx="4" fill="#D9A876" />
+            <rect x="58" y="30" width="12" height="14" rx="4" fill="#D9A876" />
+            <rect x="-30" y="-30" width="26" height="24" rx="8" fill="#FFD3E0"
+                  transform="rotate(-8 -17 -18)" />
+          </g>
+
+          <!-- 화분 -->
+          <g transform="translate(878,336)">
+            <path d="M-15 26 L15 26 L11 -2 L-11 -2 Z" fill="#E58B6A" />
+            <rect x="-17" y="-6" width="34" height="8" rx="4" fill="#D97A5B" />
+            <ellipse cx="-10" cy="-18" rx="12" ry="7" fill="#7FD9B0" transform="rotate(-32 -10 -18)" />
+            <ellipse cx="10" cy="-20" rx="12" ry="7" fill="#6FCF97" transform="rotate(30 10 -20)" />
+            <ellipse cx="0" cy="-30" rx="8" ry="11" fill="#8FE8C9" />
+          </g>
+
+          <!-- 탁자 -->
+          <g transform="translate(772,404)">
+            <rect x="-58" y="-8" width="116" height="13" rx="6" fill="#F4CC9F"
+                  stroke="#DFAE7E" stroke-width="2" />
+            <rect x="-46" y="5" width="9" height="16" rx="3" fill="#D9A876" />
+            <rect x="37" y="5" width="9" height="16" rx="3" fill="#D9A876" />
+            <g transform="translate(-18,-14)">
+              <rect x="-9" y="0" width="18" height="16" rx="5" fill="#FFFFFF"
+                    stroke="#E7D6C6" stroke-width="1.6" />
+              <path d="M9 4 q7 4 0 8" fill="none" stroke="#E7D6C6" stroke-width="1.6" />
+              <path class="steam s1" d="M-3 -6 q4 -6 0 -11" fill="none" stroke="#D9C7B6"
+                    stroke-width="2" stroke-linecap="round" />
+              <path class="steam s2" d="M4 -6 q4 -6 0 -11" fill="none" stroke="#D9C7B6"
+                    stroke-width="2" stroke-linecap="round" />
+            </g>
+            <rect x="18" y="-4" width="26" height="8" rx="4" fill="#FFFDF7"
+                  stroke="#E6D3BE" stroke-width="1.4" />
+          </g>
+
+          <!-- 작업실 러그 -->
+          <ellipse cx="240" cy="408" rx="214" ry="54" fill="#FFDDE8" opacity=".75" />
+          <ellipse cx="240" cy="408" rx="214" ry="54" fill="none" stroke="#FFC6DA"
+                   stroke-width="3" stroke-dasharray="10 9" opacity=".8" />
+
+          <!-- ── 뭉구스 (1호점, 핑크 ㅂ) ── -->
+          <g class="char moongus" data-char="moongus" tabindex="0" role="button"
+             aria-label="뭉구스 1호점 — 담당 업무 보기" transform="translate(136,300)">
+            <rect class="hit" x="-86" y="-126" width="172" height="134" fill="none"
+                  pointer-events="all" />
+            <g class="char-body">
+              <ellipse cx="0" cy="6" rx="58" ry="9" fill="#00000012" />
+              <!-- ㅂ 몸통 : 왼기둥 · 오른기둥 · 가운데 획 · 아래 획 -->
+              <rect x="-58" y="-116" width="28" height="134" rx="14" fill="url(#pinkGrad)" />
+              <rect x="30" y="-116" width="28" height="134" rx="14" fill="url(#pinkGrad)" />
+              <rect class="crossbar" x="-46" y="-56" width="92" height="22" rx="11"
+                    fill="url(#pinkGrad)" />
+              <rect x="-52" y="-28" width="104" height="22" rx="11" fill="url(#pinkGrad)" />
+              <!-- 하이라이트 -->
+              <ellipse cx="-44" cy="-88" rx="5" ry="14" fill="#FFD6E4" opacity=".7" />
+              <ellipse cx="44" cy="-40" rx="6" ry="5" fill="#FFD6E4" opacity=".5" />
+              <!-- 얼굴 -->
+              <g class="eyes">
+                <g class="eye">
+                  <circle cx="-15" cy="-92" r="7" fill="#3B2F3B" />
+                  <circle cx="-17" cy="-94" r="2.2" fill="#FFFFFF" />
+                </g>
+                <g class="eye d2">
+                  <circle cx="15" cy="-92" r="7" fill="#3B2F3B" />
+                  <circle cx="13" cy="-94" r="2.2" fill="#FFFFFF" />
+                </g>
+              </g>
+              <path d="M-7 -74 q7 7 14 0" fill="none" stroke="#3B2F3B" stroke-width="3"
+                    stroke-linecap="round" />
+              <ellipse cx="-26" cy="-78" rx="6" ry="4" fill="#FF5C8A" opacity=".3" />
+              <ellipse cx="26" cy="-78" rx="6" ry="4" fill="#FF5C8A" opacity=".3" />
+              <!-- 머리 꽃 -->
+              <g transform="translate(-44,-120)">
+                <circle r="4.4" fill="#FFF3B0" />
+                <circle cx="-7" cy="0" r="3.6" fill="#FFF3B0" />
+                <circle cx="7" cy="0" r="3.6" fill="#FFF3B0" />
+                <circle cx="0" cy="-7" r="3.6" fill="#FFF3B0" />
+                <circle cx="0" cy="0" r="2.6" fill="#FFB35C" />
+              </g>
+            </g>
+          </g>
+
+          <!-- ── 2호점 피클 (민트) ── -->
+          <g class="char pickle2" data-char="pickle2" tabindex="0" role="button"
+             aria-label="2호점 피클 — 담당 업무 보기" transform="translate(346,300)">
+            <rect class="hit" x="-80" y="-136" width="160" height="146" fill="none"
+                  pointer-events="all" />
+            <g class="char-body">
+              <ellipse cx="0" cy="8" rx="52" ry="9" fill="#00000012" />
+              <!-- 새싹 -->
+              <path d="M-2 -92 C-3 -108 -12 -116 -22 -119" fill="none" stroke="#5FCFAB"
+                    stroke-width="6" stroke-linecap="round" />
+              <ellipse cx="-27" cy="-121" rx="12" ry="7" fill="#8FE8C9"
+                       transform="rotate(-24 -27 -121)" />
+              <ellipse cx="9" cy="-116" rx="11" ry="6.5" fill="#A7F0D6"
+                       transform="rotate(20 9 -116)" />
+              <!-- 몸통 -->
+              <rect x="-52" y="-96" width="104" height="104" rx="46" fill="url(#mintGrad)" />
+              <ellipse cx="-30" cy="-64" rx="9" ry="14" fill="#DDFBEF" opacity=".55"
+                       transform="rotate(18 -30 -64)" />
+              <!-- 얼굴 -->
+              <g class="eyes">
+                <g class="eye">
+                  <circle cx="-19" cy="-56" r="6.6" fill="#2C3B36" />
+                  <circle cx="-21" cy="-58" r="2.1" fill="#FFFFFF" />
+                </g>
+                <g class="eye d2">
+                  <circle cx="19" cy="-56" r="6.6" fill="#2C3B36" />
+                  <circle cx="17" cy="-58" r="2.1" fill="#FFFFFF" />
+                </g>
+              </g>
+              <path d="M-8 -40 q8 8 16 0" fill="none" stroke="#2C3B36" stroke-width="3"
+                    stroke-linecap="round" />
+              <ellipse cx="-33" cy="-44" rx="7" ry="4.4" fill="#FF9BB6" opacity=".55" />
+              <ellipse cx="33" cy="-44" rx="7" ry="4.4" fill="#FF9BB6" opacity=".55" />
+            </g>
+          </g>
+
+          <!-- ── 책상 1호 (뭉구스) ── -->
+          <g>
+            <rect x="40" y="296" width="192" height="18" rx="9" fill="#F5CD9F"
+                  stroke="#DFAE7E" stroke-width="2" />
+            <rect x="54" y="313" width="164" height="44" rx="8" fill="#EABE90" />
+            <rect x="54" y="313" width="164" height="7" rx="4" fill="#F7D8B6" />
+            <rect x="62" y="352" width="11" height="16" rx="4" fill="#D9A876" />
+            <rect x="199" y="352" width="11" height="16" rx="4" fill="#D9A876" />
+            <rect x="92" y="286" width="88" height="11" rx="5" fill="#FFFDF7"
+                  stroke="#E3CDB6" stroke-width="1.5" />
+            <g class="paws pink">
+              <ellipse class="paw" cx="120" cy="289" rx="7" ry="5" fill="#FF9EC0" />
+              <ellipse class="paw p2" cx="152" cy="289" rx="7" ry="5" fill="#FF9EC0" />
+            </g>
+            <g fill="#E7D6C6">
+              <rect x="96" y="289" width="10" height="4" rx="1.6" />
+              <rect x="108" y="289" width="10" height="4" rx="1.6" />
+              <rect x="120" y="289" width="10" height="4" rx="1.6" />
+              <rect x="132" y="289" width="10" height="4" rx="1.6" />
+              <rect x="144" y="289" width="10" height="4" rx="1.6" />
+              <rect x="156" y="289" width="10" height="4" rx="1.6" />
+            </g>
+            <rect x="58" y="284" width="26" height="12" rx="3" fill="#FFFDF7"
+                  stroke="#E6D3BE" stroke-width="1.3" />
+            <rect x="63" y="280" width="26" height="12" rx="3" fill="#FFFDF7"
+                  stroke="#E6D3BE" stroke-width="1.3" />
+            <g transform="translate(196,288)">
+              <rect x="-10" y="-14" width="20" height="16" rx="5" fill="#FFFFFF"
+                    stroke="#E9D5E0" stroke-width="1.6" />
+              <path d="M10 -10 q7 4 0 8" fill="none" stroke="#E9D5E0" stroke-width="1.6" />
+              <ellipse cx="0" cy="-13" rx="8" ry="3" fill="#FFB3C7" />
+              <path class="steam s1" d="M-3 -18 q4 -6 0 -11" fill="none" stroke="#E0CFC0"
+                    stroke-width="2" stroke-linecap="round" />
+              <path class="steam s2" d="M4 -18 q4 -6 0 -11" fill="none" stroke="#E0CFC0"
+                    stroke-width="2" stroke-linecap="round" />
+            </g>
+          </g>
+
+          <!-- ── 책상 2호 (2호점) ── -->
+          <g>
+            <rect x="250" y="296" width="192" height="18" rx="9" fill="#F5CD9F"
+                  stroke="#DFAE7E" stroke-width="2" />
+            <rect x="264" y="313" width="164" height="44" rx="8" fill="#EABE90" />
+            <rect x="264" y="313" width="164" height="7" rx="4" fill="#F7D8B6" />
+            <rect x="272" y="352" width="11" height="16" rx="4" fill="#D9A876" />
+            <rect x="409" y="352" width="11" height="16" rx="4" fill="#D9A876" />
+            <rect x="302" y="286" width="88" height="11" rx="5" fill="#FFFDF7"
+                  stroke="#E3CDB6" stroke-width="1.5" />
+            <g class="paws mint">
+              <ellipse class="paw" cx="330" cy="289" rx="7" ry="5" fill="#7FE0C2" />
+              <ellipse class="paw p2" cx="360" cy="289" rx="7" ry="5" fill="#7FE0C2" />
+            </g>
+            <g fill="#CFE9DE">
+              <rect x="306" y="289" width="10" height="4" rx="1.6" />
+              <rect x="318" y="289" width="10" height="4" rx="1.6" />
+              <rect x="330" y="289" width="10" height="4" rx="1.6" />
+              <rect x="342" y="289" width="10" height="4" rx="1.6" />
+              <rect x="354" y="289" width="10" height="4" rx="1.6" />
+              <rect x="366" y="289" width="10" height="4" rx="1.6" />
+            </g>
+            <rect x="398" y="282" width="30" height="14" rx="3" fill="#FFFDF7"
+                  stroke="#E6D3BE" stroke-width="1.3" transform="rotate(-6 413 289)" />
+            <g transform="translate(412,288)">
+              <path d="M-9 0 L9 0 L6 -12 L-6 -12 Z" fill="#FFD3E0" />
+              <ellipse cx="0" cy="-16" rx="7" ry="5" fill="#8FE8C9" />
+              <ellipse cx="-6" cy="-13" rx="6" ry="4" fill="#6FCF97" transform="rotate(-30 -6 -13)" />
+            </g>
+            <g transform="translate(288,288)">
+              <rect x="-11" y="-15" width="22" height="17" rx="5" fill="#FFFFFF"
+                    stroke="#CFE9DE" stroke-width="1.6" />
+              <path d="M11 -11 q7 4 0 9" fill="none" stroke="#CFE9DE" stroke-width="1.6" />
+              <ellipse cx="0" cy="-14" rx="9" ry="3" fill="#8FE0C7" />
+            </g>
+          </g>
+
+          <!-- 청소 로봇 -->
+          <g class="vacuum" transform="translate(590,440)">
+            <ellipse cx="0" cy="8" rx="24" ry="6" fill="#00000010" />
+            <circle r="21" fill="#FFFFFF" stroke="#E6D8C9" stroke-width="3" />
+            <circle r="11" fill="#FFE7C9" />
+            <circle cx="-4.5" cy="-2.5" r="2.4" fill="#4A4450" />
+            <circle cx="4.5" cy="-2.5" r="2.4" fill="#4A4450" />
+            <path d="M-4 3 q4 3.4 8 0" fill="none" stroke="#4A4450" stroke-width="1.8"
+                  stroke-linecap="round" />
+          </g>
+        </svg>
+
+        <div class="zone-labels" aria-hidden="true">
+          <span class="zone-label z-work">🖥️ 작업실</span>
+          <span class="zone-label z-board">📋 브리핑 보드</span>
+          <span class="zone-label z-rest">☕ 휴게실</span>
+        </div>
+
+        <div class="bubble-layer" id="bubbleLayer"></div>
+      </div>
+
+      <p class="map-hint">
+        <span aria-hidden="true">👆</span> 캐릭터를 눌러 오늘 하는 일을 확인해 보세요
+      </p>
+    </section>
+
+    <!-- ── 채널 현황 ───────────────────────────────────────── -->
+    <section class="panel" aria-labelledby="chTitle">
+      <div class="panel-head">
+        <h2 class="section-title" id="chTitle">채널별 발행 현황</h2>
+        <span class="date-chip" id="dateChip">오늘</span>
+      </div>
+      <div class="ch-grid" id="channelGrid">
+        <p class="loading">현황을 불러오는 중…</p>
+      </div>
+      <p class="load-error" id="loadError" hidden>
+        현황 데이터를 불러오지 못했어요. 잠시 후 새로고침해 주세요.
+      </p>
+    </section>
+
+    <!-- ── 하이라이트 / 일감 ───────────────────────────────── -->
+    <div class="two-col">
+      <section class="panel" aria-labelledby="hlTitle">
+        <div class="panel-head">
+          <h2 class="section-title" id="hlTitle">오늘의 하이라이트</h2>
+        </div>
+        <div class="notes" id="highlightList"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="qTitle">
+        <div class="panel-head">
+          <h2 class="section-title" id="qTitle">대기 중인 일감</h2>
+        </div>
+        <ol class="queue" id="queueList"></ol>
+      </section>
+    </div>
+
+    <footer class="foot">
+      <div class="foot-updated">
+        <span class="dot" aria-hidden="true"></span>
+        <span>마지막 업데이트 <b id="updatedLabel">—</b></span>
+      </div>
+      <button class="refresh" id="refreshBtn" type="button">새로고침</button>
+      <p class="foot-note">채널 이름과 작업 현황만 담았어요 · 개인정보 없음</p>
+    </footer>
+  </main>
+
+  <noscript>
+    <p style="text-align:center;padding:24px">이 페이지를 보려면 자바스크립트를 켜 주세요.</p>
+  </noscript>
+
+  <script>
+/* 내장 현황 데이터(fetch 실패 시 사용) */
+window.__STATUS__ = {
+  "officeName": "뭉구스 비서실",
+  "mood": "조용히 집중하는 중",
+  "date": "2026-11-29",
+  "dateLabel": "11월 29일 일요일",
+  "updatedAt": "2026-11-29T16:06:00+09:00",
+  "updatedLabel": "2026-11-29 16:06 KST",
+  "characters": [
+    {
+      "id": "moongus",
+      "name": "뭉구스",
+      "role": "1호점 · 실장",
+      "tone": "pink",
+      "say": "지금은 오상추 3회차 원고를 다듬는 중이에요. 18:14에 올릴게요!",
+      "tasks": [
+        "오상추 블로그 4회차 발행",
+        "최저가연구소 카페 운영",
+        "베네핏포스트 원고·검수",
+        "살림노트 스레드",
+        "2호점 모니터링"
+      ]
+    },
+    {
+      "id": "pickle2",
+      "name": "2호점 피클",
+      "role": "리뷰랩 · 핫딜방",
+      "tone": "mint",
+      "say": "핫딜방 댓글 정리하고 있어요. 오늘도 차분히 갑니다!",
+      "tasks": [
+        "리뷰랩 블로그 발행",
+        "살림가전 핫딜방 운영",
+        "댓글·댓방 관리",
+        "새 글 소재 모으기"
+      ]
+    }
+  ],
+  "channels": [
+    {
+      "id": "osangchu",
+      "emoji": "📝",
+      "tone": "pink",
+      "name": "오상추 블로그",
+      "done": 2,
+      "total": 4,
+      "state": "진행 중",
+      "next": "다음 18:14",
+      "items": [
+        {
+          "text": "09:18 1회차 발행 완료",
+          "mark": "ok"
+        },
+        {
+          "text": "13:54 2회차 발행 완료",
+          "mark": "ok"
+        },
+        {
+          "text": "18:14 · 22:09 2회차 남음",
+          "mark": "wait"
+        },
+        {
+          "text": "내일 새 포맷 1호 임시저장 완료",
+          "mark": "ok"
+        }
+      ]
+    },
+    {
+      "id": "cafe",
+      "emoji": "🏷️",
+      "tone": "butter",
+      "name": "최저가연구소 카페",
+      "done": 1,
+      "total": 2,
+      "state": "진행 중",
+      "next": "다음 19:40",
+      "items": [
+        {
+          "text": "36번 글 발행 완료",
+          "mark": "ok"
+        },
+        {
+          "text": "35번 글 카페 탭 1위",
+          "mark": "ok"
+        },
+        {
+          "text": "19:40 회차 대기",
+          "mark": "wait"
+        }
+      ]
+    },
+    {
+      "id": "benefit",
+      "emoji": "🧾",
+      "tone": "sky",
+      "name": "베네핏포스트",
+      "done": 1,
+      "total": 3,
+      "state": "진행 중",
+      "next": "31호 진행 중",
+      "items": [
+        {
+          "text": "30호 발행 완료",
+          "mark": "ok"
+        },
+        {
+          "text": "누적 30편 균형 완성 (10·10·10)",
+          "mark": "ok"
+        },
+        {
+          "text": "31호 원고 쓰는 중",
+          "mark": "now"
+        },
+        {
+          "text": "애드센스 심사 대기",
+          "mark": "wait"
+        }
+      ]
+    },
+    {
+      "id": "salimnote",
+      "emoji": "🧵",
+      "tone": "mint",
+      "name": "살림노트 스레드",
+      "done": 1,
+      "total": 1,
+      "state": "오늘 몫 완료",
+      "next": "내일 이어서",
+      "items": [
+        {
+          "text": "13:19 게시 완료",
+          "mark": "ok"
+        },
+        {
+          "text": "전일 질문글 71회 반등",
+          "mark": "ok"
+        }
+      ]
+    },
+    {
+      "id": "store2",
+      "emoji": "🌿",
+      "tone": "lilac",
+      "name": "2호점 · 리뷰랩 · 핫딜방",
+      "done": null,
+      "total": null,
+      "state": "운영 중",
+      "next": "계속 운영",
+      "items": [
+        {
+          "text": "리뷰랩 새 글 순차 발행",
+          "mark": "now"
+        },
+        {
+          "text": "살림가전 핫딜방 글·댓글 관리",
+          "mark": "ok"
+        }
+      ]
+    }
+  ],
+  "highlights": [
+    {
+      "icon": "🏆",
+      "title": "카페 탭 1위",
+      "text": "최저가연구소 35번 글이 카페 탭 1위에 올랐어요."
+    },
+    {
+      "icon": "🧩",
+      "title": "30편 균형 완성",
+      "text": "베네핏포스트 누적 30편을 세 카테고리 10·10·10으로 맞췄어요."
+    },
+    {
+      "icon": "📈",
+      "title": "질문글 71회",
+      "text": "살림노트 전일 질문글이 71회로 반등했어요."
+    },
+    {
+      "icon": "📦",
+      "title": "내일 준비 완료",
+      "text": "오상추 새 포맷 1호, 임시저장까지 끝나 있어요."
+    }
+  ],
+  "queue": [
+    {
+      "time": "18:14",
+      "label": "오상추 블로그 3회차 발행",
+      "meta": "정보 글",
+      "next": true
+    },
+    {
+      "time": "19:40",
+      "label": "최저가연구소 카페 회차 발행",
+      "meta": "카페 글 1편",
+      "next": false
+    },
+    {
+      "time": "22:09",
+      "label": "오상추 블로그 4회차 발행",
+      "meta": "제휴 글",
+      "next": false
+    },
+    {
+      "time": "진행",
+      "label": "베네핏포스트 31호 발행·검수",
+      "meta": "원고 작성 중",
+      "next": false
+    },
+    {
+      "time": "대기",
+      "label": "애드센스 심사 결과",
+      "meta": "결과 나오면 알려드릴게요",
+      "next": false
+    }
+  ]
+};
+</script>
+<script>
+/* 뭉구스 비서실 · app.js
+   data/status.json 을 불러와 현황판을 그리고, 캐릭터 말풍선 상호작용을 담당합니다. */
+
+const STATUS_URL = "data/status.json";
+
+/* SVG viewBox 기준 좌표 */
+const VB = { w: 900, h: 470 };
+const ANCHORS = {
+  moongus: { x: 136, y: 182 },
+  pickle2: { x: 346, y: 176 }
+};
+
+const el = {
+  office: document.getElementById("office"),
+  officeMap: document.getElementById("officeMap"),
+  bubbleLayer: document.getElementById("bubbleLayer"),
+  channelGrid: document.getElementById("channelGrid"),
+  highlightList: document.getElementById("highlightList"),
+  queueList: document.getElementById("queueList"),
+  updatedLabel: document.getElementById("updatedLabel"),
+  loadError: document.getElementById("loadError"),
+  dateChip: document.getElementById("dateChip"),
+  officeDate: document.getElementById("officeDate"),
+  officeMood: document.getElementById("officeMood"),
+  liveTime: document.getElementById("liveTime"),
+  refreshBtn: document.getElementById("refreshBtn")
+};
+
+let status = null;
+let openChar = null;
+
+const esc = (s) =>
+  String(s).replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])
+  );
+
+/* ── 현황판 렌더 ─────────────────────────── */
+
+function renderChannels(channels) {
+  el.channelGrid.innerHTML = channels
+    .map((ch) => {
+      const hasProgress = typeof ch.total === "number" && ch.total > 0;
+      const pct = hasProgress ? Math.round((ch.done / ch.total) * 100) : 0;
+      const countHtml = hasProgress
+        ? `<span class="ch-count"><b>${ch.done}</b><span> / ${ch.total}</span></span>`
+        : "";
+
+      const items = ch.items
+        .map((it) => {
+          const cls = it.mark === "ok" ? "ok" : it.mark === "now" ? "now" : "";
+          return `<li class="${cls}">${esc(it.text)}</li>`;
+        })
+        .join("");
+
+      return `
+        <article class="ch-card tone-${esc(ch.tone)}">
+          <header class="ch-head">
+            <span class="ch-emoji" aria-hidden="true">${esc(ch.emoji)}</span>
+            <span class="ch-name-wrap">
+              <h3 class="ch-name">${esc(ch.name)}</h3>
+              <span class="ch-state">${esc(ch.state)}</span>
+            </span>
+            ${countHtml}
+          </header>
+          ${hasProgress ? `<div class="ch-bar" role="img" aria-label="${ch.done} / ${ch.total} 발행 완료"><i data-pct="${pct}"></i></div>` : ""}
+          <ul class="ch-list">${items}</ul>
+          <footer class="ch-foot">
+            <span class="next-chip">${esc(ch.next)}</span>
+          </footer>
+        </article>`;
+    })
+    .join("");
+
+  /* 진행 바 애니메이션 */
+  requestAnimationFrame(() => {
+    el.channelGrid.querySelectorAll(".ch-bar i").forEach((bar) => {
+      bar.style.width = bar.dataset.pct + "%";
+    });
+  });
+}
+
+function renderHighlights(list) {
+  el.highlightList.innerHTML = list
+    .map(
+      (h) => `
+      <article class="note">
+        <div class="note-icon" aria-hidden="true">${esc(h.icon)}</div>
+        <h3 class="note-title">${esc(h.title)}</h3>
+        <p class="note-text">${esc(h.text)}</p>
+      </article>`
+    )
+    .join("");
+}
+
+function renderQueue(list) {
+  el.queueList.innerHTML = list
+    .map(
+      (q) => `
+      <li class="${q.next ? "is-next" : ""}">
+        <span class="q-time">${esc(q.time)}</span>
+        <span class="q-body">
+          <span class="q-label">${esc(q.label)}</span>
+          <span class="q-meta">${esc(q.meta)}</span>
+        </span>
+      </li>`
+    )
+    .join("");
+}
+
+function renderMeta(data) {
+  if (data.officeMood) el.officeMood.textContent = data.officeMood;
+  if (data.dateLabel) el.officeDate.textContent = data.dateLabel;
+  if (data.date) el.dateChip.textContent = data.date;
+  el.updatedLabel.textContent = data.updatedLabel || "—";
+
+  const accent = document.querySelector('meta[name="theme-color"]');
+  if (accent) accent.setAttribute("content", "#FDF6EE");
+}
+
+/* ── 말풍선 ─────────────────────────────── */
+
+function closeBubble() {
+  if (!openChar) return;
+  el.bubbleLayer.innerHTML = "";
+  el.office.classList.remove("has-bubble");
+  const prev = el.officeMap.querySelector(`.char[data-char="${openChar}"]`);
+  if (prev) prev.setAttribute("aria-expanded", "false");
+  openChar = null;
+}
+
+function characterById(id) {
+  return (status?.characters || []).find((c) => c.id === id);
+}
+
+function openBubble(id) {
+  const char = characterById(id);
+  if (!char) return;
+  if (openChar === id) { closeBubble(); return; }
+  closeBubble();
+
+  const bubble = document.createElement("div");
+  bubble.className = "bubble" + (char.tone === "mint" ? " is-mint" : "");
+  bubble.setAttribute("role", "dialog");
+  bubble.setAttribute("aria-label", `${char.name} 담당 업무`);
+  bubble.innerHTML = `
+    <div class="bub-head">
+      <span class="bub-name">${esc(char.name)}</span>
+      <span class="bub-role">${esc(char.role)}</span>
+    </div>
+    <p class="bub-say">${esc(char.say)}</p>
+    <ul class="bub-tasks">${char.tasks.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+  `;
+
+  el.bubbleLayer.appendChild(bubble);
+  el.office.classList.add("has-bubble");
+
+  const anchor = ANCHORS[id] || { x: VB.w / 2, y: VB.h / 2 };
+  const mapRect = el.officeMap.getBoundingClientRect();
+  const officeRect = el.office.getBoundingClientRect();
+  const scale = mapRect.width / VB.w;
+
+  const originX = mapRect.left - officeRect.left;
+  const originY = mapRect.top - officeRect.top;
+  let cx = originX + anchor.x * scale;
+  let cy = originY + anchor.y * scale - 6;
+
+  const bw = bubble.offsetWidth;
+  const bh = bubble.offsetHeight;
+
+  /* 말풍선이 위로 넘치면 캐릭터 아래쪽에 붙인다 */
+  if (cy - bh < 6) {
+    bubble.classList.add("below");
+    cy = originY + anchor.y * scale + 26;
+  }
+
+  const half = bw / 2;
+  const minCx = Math.min(half + 6, officeRect.width / 2);
+  const maxCx = Math.max(officeRect.width - half - 6, officeRect.width / 2);
+  cx = Math.min(Math.max(cx, minCx), maxCx);
+
+  bubble.style.left = `${Math.round(cx)}px`;
+  bubble.style.top = `${Math.round(cy)}px`;
+
+  openChar = id;
+  const cur = el.officeMap.querySelector(`.char[data-char="${id}"]`);
+  if (cur) cur.setAttribute("aria-expanded", "true");
+}
+
+/* ── 이벤트 ─────────────────────────────── */
+
+el.office.addEventListener("click", (e) => {
+  const hit = e.target.closest(".char");
+  if (hit) {
+    e.stopPropagation();
+    openBubble(hit.dataset.char);
+    return;
+  }
+  if (e.target.closest(".bubble")) return;
+  closeBubble();
+});
+
+el.office.addEventListener("keydown", (e) => {
+  const hit = e.target.closest(".char");
+  if (!hit) return;
+  if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+    e.preventDefault();
+    openBubble(hit.dataset.char);
+  }
+});
+
+document.addEventListener("click", closeBubble);
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeBubble();
+});
+window.addEventListener("resize", closeBubble);
+
+/* ── 시계 ───────────────────────────────── */
+
+function tickClock() {
+  if (!el.liveTime) return;
+  try {
+    el.liveTime.textContent = new Intl.DateTimeFormat("ko-KR", {
+      timeZone: "Asia/Seoul",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false
+    }).format(new Date());
+  } catch {
+    const d = new Date();
+    el.liveTime.textContent =
+      String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+  }
+}
+
+/* ── 데이터 로드 ─────────────────────────── */
+
+async function fetchStatus() {
+  try {
+    const res = await fetch(`${STATUS_URL}?v=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  } catch (err) {
+    /* 파일을 그대로 열었거나 data/status.json 이 없을 때: 내장 데이터로 대체 */
+    if (window.__STATUS__) return window.__STATUS__;
+    throw err;
+  }
+}
+
+async function load(showSpinner = false) {
+  if (showSpinner) el.refreshBtn.textContent = "불러오는 중…";
+  try {
+    const data = await fetchStatus();
+
+    status = data;
+    renderMeta(data);
+    renderChannels(data.channels || []);
+    renderHighlights(data.highlights || []);
+    renderQueue(data.queue || []);
+    el.loadError.hidden = true;
+  } catch (err) {
+    console.error("[비서실] 현황 데이터를 불러오지 못했습니다:", err);
+    el.loadError.hidden = false;
+    if (!status) {
+      el.channelGrid.innerHTML = "";
+      el.officeDate.textContent = "현황을 불러오지 못했어요";
+    }
+  } finally {
+    el.refreshBtn.textContent = "새로고침";
+  }
+}
+
+el.refreshBtn.addEventListener("click", () => {
+  closeBubble();
+  load(true);
+});
+
+tickClock();
+setInterval(tickClock, 20000);
+load();
+
+</script>
+</body>
+</html>
